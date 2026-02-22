@@ -1,0 +1,948 @@
+{
+  "dataset": "IBM Telco Customer Churn",
+  "source": "https://github.com/IBM/telco-customer-churn-on-icp4d",
+  "license": "Public dataset \u2014 open for analytics & ML",
+  "total_rows": 128,
+  "kpis": {
+    "total_customers": {
+      "value": 128,
+      "label": "Total Customers"
+    },
+    "active_customers": {
+      "value": 98,
+      "label": "Active Customers"
+    },
+    "churned_customers": {
+      "value": 30,
+      "label": "Churned Customers"
+    },
+    "churn_rate": {
+      "value": 23.4,
+      "label": "Overall Churn Rate %"
+    },
+    "mrr": {
+      "value": 6191,
+      "label": "Monthly Recurring Revenue"
+    },
+    "arr": {
+      "value": 74292,
+      "label": "Annual Recurring Revenue"
+    },
+    "avg_ltv": {
+      "value": 2402.89,
+      "label": "Avg Customer LTV"
+    },
+    "avg_tenure": {
+      "value": 33.4,
+      "label": "Avg Tenure (months)"
+    },
+    "avg_monthly_charge": {
+      "value": 66.77,
+      "label": "Avg Monthly Charge"
+    },
+    "total_revenue": {
+      "value": 307570,
+      "label": "Total Revenue Collected"
+    }
+  },
+  "churn_by_contract": [
+    {
+      "Contract": "Month-to-month",
+      "churned": 29,
+      "total": 70,
+      "churn_rate": 41.4,
+      "retained": 41
+    },
+    {
+      "Contract": "One year",
+      "churned": 0,
+      "total": 27,
+      "churn_rate": 0.0,
+      "retained": 27
+    },
+    {
+      "Contract": "Two year",
+      "churned": 1,
+      "total": 31,
+      "churn_rate": 3.2,
+      "retained": 30
+    }
+  ],
+  "churn_by_internet": [
+    {
+      "InternetService": "DSL",
+      "churned": 5,
+      "total": 47,
+      "churn_rate": 10.6,
+      "retained": 42
+    },
+    {
+      "InternetService": "Fiber optic",
+      "churned": 23,
+      "total": 58,
+      "churn_rate": 39.7,
+      "retained": 35
+    },
+    {
+      "InternetService": "No",
+      "churned": 2,
+      "total": 23,
+      "churn_rate": 8.7,
+      "retained": 21
+    }
+  ],
+  "churn_by_payment": [
+    {
+      "PaymentMethod": "Bank transfer (automatic)",
+      "churned": 4,
+      "total": 29,
+      "churn_rate": 13.8,
+      "retained": 25
+    },
+    {
+      "PaymentMethod": "Credit card (automatic)",
+      "churned": 3,
+      "total": 32,
+      "churn_rate": 9.4,
+      "retained": 29
+    },
+    {
+      "PaymentMethod": "Electronic check",
+      "churned": 19,
+      "total": 40,
+      "churn_rate": 47.5,
+      "retained": 21
+    },
+    {
+      "PaymentMethod": "Mailed check",
+      "churned": 4,
+      "total": 27,
+      "churn_rate": 14.8,
+      "retained": 23
+    }
+  ],
+  "churn_by_tenure": [
+    {
+      "TenureBand": "0-12m",
+      "churned": 18,
+      "total": 41,
+      "churn_rate": 43.9,
+      "retained": 23
+    },
+    {
+      "TenureBand": "13-24m",
+      "churned": 3,
+      "total": 10,
+      "churn_rate": 30.0,
+      "retained": 7
+    },
+    {
+      "TenureBand": "25-36m",
+      "churned": 4,
+      "total": 19,
+      "churn_rate": 21.1,
+      "retained": 15
+    },
+    {
+      "TenureBand": "37-48m",
+      "churned": 2,
+      "total": 16,
+      "churn_rate": 12.5,
+      "retained": 14
+    },
+    {
+      "TenureBand": "49-60m",
+      "churned": 2,
+      "total": 17,
+      "churn_rate": 11.8,
+      "retained": 15
+    },
+    {
+      "TenureBand": "61-72m",
+      "churned": 1,
+      "total": 25,
+      "churn_rate": 4.0,
+      "retained": 24
+    }
+  ],
+  "churn_by_senior": [
+    {
+      "SeniorCitizen": 0,
+      "churned": 24,
+      "total": 110,
+      "churn_rate": 21.8,
+      "retained": 86
+    },
+    {
+      "SeniorCitizen": 1,
+      "churned": 6,
+      "total": 18,
+      "churn_rate": 33.3,
+      "retained": 12
+    }
+  ],
+  "rev_by_contract": [
+    {
+      "Contract": "Month-to-month",
+      "customers": 70,
+      "total_revenue": 105070,
+      "avg_monthly": 70.37,
+      "churn_rate": 41.4
+    },
+    {
+      "Contract": "One year",
+      "customers": 27,
+      "total_revenue": 84787,
+      "avg_monthly": 63.6,
+      "churn_rate": 0.0
+    },
+    {
+      "Contract": "Two year",
+      "customers": 31,
+      "total_revenue": 117714,
+      "avg_monthly": 61.38,
+      "churn_rate": 3.2
+    }
+  ],
+  "rev_by_internet": [
+    {
+      "InternetService": "DSL",
+      "customers": 47,
+      "avg_monthly": 56.14,
+      "avg_ltv": 1928.1,
+      "churn_rate": 10.6
+    },
+    {
+      "InternetService": "Fiber optic",
+      "customers": 58,
+      "avg_monthly": 93.52,
+      "avg_ltv": 3466.66,
+      "churn_rate": 39.7
+    },
+    {
+      "InternetService": "No",
+      "customers": 23,
+      "avg_monthly": 21.03,
+      "avg_ltv": 690.6,
+      "churn_rate": 8.7
+    }
+  ],
+  "mrr_distribution": {
+    "No internet": 442,
+    "DSL": 2394,
+    "Fiber optic": 3353
+  },
+  "ltv_by_tenure": [
+    {
+      "TenureBand": "0-12m",
+      "avg_ltv": 325,
+      "count": 41,
+      "churn_rate": 43.9
+    },
+    {
+      "TenureBand": "13-24m",
+      "avg_ltv": 1136,
+      "count": 10,
+      "churn_rate": 30.0
+    },
+    {
+      "TenureBand": "25-36m",
+      "avg_ltv": 2079,
+      "count": 19,
+      "churn_rate": 21.1
+    },
+    {
+      "TenureBand": "37-48m",
+      "avg_ltv": 2983,
+      "count": 16,
+      "churn_rate": 12.5
+    },
+    {
+      "TenureBand": "49-60m",
+      "avg_ltv": 3546,
+      "count": 17,
+      "churn_rate": 11.8
+    },
+    {
+      "TenureBand": "61-72m",
+      "avg_ltv": 5414,
+      "count": 25,
+      "churn_rate": 4.0
+    }
+  ],
+  "monthly_mrr": [
+    {
+      "month": 1,
+      "active_customers": 128,
+      "mrr": 8546,
+      "churned_this_month": 4
+    },
+    {
+      "month": 2,
+      "active_customers": 117,
+      "mrr": 8118,
+      "churned_this_month": 3
+    },
+    {
+      "month": 3,
+      "active_customers": 112,
+      "mrr": 7768,
+      "churned_this_month": 1
+    },
+    {
+      "month": 4,
+      "active_customers": 108,
+      "mrr": 7464,
+      "churned_this_month": 0
+    },
+    {
+      "month": 5,
+      "active_customers": 107,
+      "mrr": 7443,
+      "churned_this_month": 2
+    },
+    {
+      "month": 6,
+      "active_customers": 104,
+      "mrr": 7328,
+      "churned_this_month": 0
+    },
+    {
+      "month": 7,
+      "active_customers": 103,
+      "mrr": 7308,
+      "churned_this_month": 1
+    },
+    {
+      "month": 8,
+      "active_customers": 101,
+      "mrr": 7182,
+      "churned_this_month": 2
+    },
+    {
+      "month": 9,
+      "active_customers": 98,
+      "mrr": 6947,
+      "churned_this_month": 1
+    },
+    {
+      "month": 10,
+      "active_customers": 96,
+      "mrr": 6753,
+      "churned_this_month": 2
+    },
+    {
+      "month": 11,
+      "active_customers": 91,
+      "mrr": 6439,
+      "churned_this_month": 1
+    },
+    {
+      "month": 12,
+      "active_customers": 89,
+      "mrr": 6290,
+      "churned_this_month": 1
+    },
+    {
+      "month": 13,
+      "active_customers": 87,
+      "mrr": 6191,
+      "churned_this_month": 0
+    },
+    {
+      "month": 14,
+      "active_customers": 85,
+      "mrr": 6065,
+      "churned_this_month": 0
+    },
+    {
+      "month": 15,
+      "active_customers": 85,
+      "mrr": 6065,
+      "churned_this_month": 1
+    },
+    {
+      "month": 16,
+      "active_customers": 84,
+      "mrr": 5966,
+      "churned_this_month": 0
+    },
+    {
+      "month": 17,
+      "active_customers": 83,
+      "mrr": 5947,
+      "churned_this_month": 1
+    },
+    {
+      "month": 18,
+      "active_customers": 81,
+      "mrr": 5862,
+      "churned_this_month": 1
+    },
+    {
+      "month": 19,
+      "active_customers": 79,
+      "mrr": 5712,
+      "churned_this_month": 0
+    },
+    {
+      "month": 20,
+      "active_customers": 79,
+      "mrr": 5712,
+      "churned_this_month": 0
+    },
+    {
+      "month": 21,
+      "active_customers": 79,
+      "mrr": 5712,
+      "churned_this_month": 0
+    },
+    {
+      "month": 22,
+      "active_customers": 78,
+      "mrr": 5622,
+      "churned_this_month": 0
+    },
+    {
+      "month": 23,
+      "active_customers": 77,
+      "mrr": 5533,
+      "churned_this_month": 0
+    },
+    {
+      "month": 24,
+      "active_customers": 77,
+      "mrr": 5533,
+      "churned_this_month": 0
+    },
+    {
+      "month": 25,
+      "active_customers": 77,
+      "mrr": 5533,
+      "churned_this_month": 1
+    },
+    {
+      "month": 26,
+      "active_customers": 74,
+      "mrr": 5259,
+      "churned_this_month": 0
+    },
+    {
+      "month": 27,
+      "active_customers": 74,
+      "mrr": 5259,
+      "churned_this_month": 1
+    },
+    {
+      "month": 28,
+      "active_customers": 71,
+      "mrr": 5030,
+      "churned_this_month": 1
+    },
+    {
+      "month": 29,
+      "active_customers": 70,
+      "mrr": 4925,
+      "churned_this_month": 0
+    },
+    {
+      "month": 30,
+      "active_customers": 69,
+      "mrr": 4891,
+      "churned_this_month": 0
+    },
+    {
+      "month": 31,
+      "active_customers": 66,
+      "mrr": 4679,
+      "churned_this_month": 0
+    },
+    {
+      "month": 32,
+      "active_customers": 65,
+      "mrr": 4600,
+      "churned_this_month": 0
+    },
+    {
+      "month": 33,
+      "active_customers": 64,
+      "mrr": 4570,
+      "churned_this_month": 0
+    },
+    {
+      "month": 34,
+      "active_customers": 63,
+      "mrr": 4481,
+      "churned_this_month": 1
+    },
+    {
+      "month": 35,
+      "active_customers": 60,
+      "mrr": 4293,
+      "churned_this_month": 0
+    },
+    {
+      "month": 36,
+      "active_customers": 59,
+      "mrr": 4231,
+      "churned_this_month": 0
+    },
+    {
+      "month": 37,
+      "active_customers": 58,
+      "mrr": 4200,
+      "churned_this_month": 1
+    },
+    {
+      "month": 38,
+      "active_customers": 57,
+      "mrr": 4123,
+      "churned_this_month": 0
+    },
+    {
+      "month": 39,
+      "active_customers": 56,
+      "mrr": 4028,
+      "churned_this_month": 0
+    },
+    {
+      "month": 40,
+      "active_customers": 56,
+      "mrr": 4028,
+      "churned_this_month": 0
+    },
+    {
+      "month": 41,
+      "active_customers": 56,
+      "mrr": 4028,
+      "churned_this_month": 0
+    },
+    {
+      "month": 42,
+      "active_customers": 55,
+      "mrr": 4007,
+      "churned_this_month": 0
+    },
+    {
+      "month": 43,
+      "active_customers": 54,
+      "mrr": 3904,
+      "churned_this_month": 0
+    },
+    {
+      "month": 44,
+      "active_customers": 51,
+      "mrr": 3627,
+      "churned_this_month": 0
+    },
+    {
+      "month": 45,
+      "active_customers": 51,
+      "mrr": 3627,
+      "churned_this_month": 0
+    },
+    {
+      "month": 46,
+      "active_customers": 49,
+      "mrr": 3559,
+      "churned_this_month": 0
+    },
+    {
+      "month": 47,
+      "active_customers": 46,
+      "mrr": 3409,
+      "churned_this_month": 1
+    },
+    {
+      "month": 48,
+      "active_customers": 43,
+      "mrr": 3130,
+      "churned_this_month": 0
+    },
+    {
+      "month": 49,
+      "active_customers": 42,
+      "mrr": 3109,
+      "churned_this_month": 1
+    },
+    {
+      "month": 50,
+      "active_customers": 38,
+      "mrr": 2841,
+      "churned_this_month": 0
+    },
+    {
+      "month": 51,
+      "active_customers": 37,
+      "mrr": 2821,
+      "churned_this_month": 0
+    },
+    {
+      "month": 52,
+      "active_customers": 37,
+      "mrr": 2821,
+      "churned_this_month": 0
+    },
+    {
+      "month": 53,
+      "active_customers": 32,
+      "mrr": 2621,
+      "churned_this_month": 0
+    },
+    {
+      "month": 54,
+      "active_customers": 32,
+      "mrr": 2621,
+      "churned_this_month": 0
+    },
+    {
+      "month": 55,
+      "active_customers": 32,
+      "mrr": 2621,
+      "churned_this_month": 1
+    },
+    {
+      "month": 56,
+      "active_customers": 31,
+      "mrr": 2525,
+      "churned_this_month": 0
+    },
+    {
+      "month": 57,
+      "active_customers": 29,
+      "mrr": 2314,
+      "churned_this_month": 0
+    },
+    {
+      "month": 58,
+      "active_customers": 29,
+      "mrr": 2314,
+      "churned_this_month": 0
+    },
+    {
+      "month": 59,
+      "active_customers": 27,
+      "mrr": 2154,
+      "churned_this_month": 0
+    },
+    {
+      "month": 60,
+      "active_customers": 27,
+      "mrr": 2154,
+      "churned_this_month": 0
+    },
+    {
+      "month": 61,
+      "active_customers": 25,
+      "mrr": 1989,
+      "churned_this_month": 0
+    },
+    {
+      "month": 62,
+      "active_customers": 25,
+      "mrr": 1989,
+      "churned_this_month": 0
+    },
+    {
+      "month": 63,
+      "active_customers": 23,
+      "mrr": 1909,
+      "churned_this_month": 0
+    },
+    {
+      "month": 64,
+      "active_customers": 21,
+      "mrr": 1730,
+      "churned_this_month": 0
+    },
+    {
+      "month": 65,
+      "active_customers": 19,
+      "mrr": 1563,
+      "churned_this_month": 0
+    },
+    {
+      "month": 66,
+      "active_customers": 18,
+      "mrr": 1452,
+      "churned_this_month": 0
+    },
+    {
+      "month": 67,
+      "active_customers": 15,
+      "mrr": 1214,
+      "churned_this_month": 0
+    },
+    {
+      "month": 68,
+      "active_customers": 15,
+      "mrr": 1214,
+      "churned_this_month": 1
+    },
+    {
+      "month": 69,
+      "active_customers": 14,
+      "mrr": 1104,
+      "churned_this_month": 0
+    },
+    {
+      "month": 70,
+      "active_customers": 12,
+      "mrr": 927,
+      "churned_this_month": 0
+    },
+    {
+      "month": 71,
+      "active_customers": 11,
+      "mrr": 858,
+      "churned_this_month": 0
+    },
+    {
+      "month": 72,
+      "active_customers": 8,
+      "mrr": 588,
+      "churned_this_month": 0
+    }
+  ],
+  "cohort_data": [
+    {
+      "band": "0-12m",
+      "total": 41,
+      "retained": 23,
+      "churned": 18,
+      "retention_pct": 56.1,
+      "avg_ltv": 325
+    },
+    {
+      "band": "13-24m",
+      "total": 10,
+      "retained": 7,
+      "churned": 3,
+      "retention_pct": 70.0,
+      "avg_ltv": 1136
+    },
+    {
+      "band": "25-36m",
+      "total": 19,
+      "retained": 15,
+      "churned": 4,
+      "retention_pct": 78.9,
+      "avg_ltv": 2079
+    },
+    {
+      "band": "37-48m",
+      "total": 16,
+      "retained": 14,
+      "churned": 2,
+      "retention_pct": 87.5,
+      "avg_ltv": 2983
+    },
+    {
+      "band": "49-60m",
+      "total": 17,
+      "retained": 15,
+      "churned": 2,
+      "retention_pct": 88.2,
+      "avg_ltv": 3546
+    },
+    {
+      "band": "61-72m",
+      "total": 25,
+      "retained": 24,
+      "churned": 1,
+      "retention_pct": 96.0,
+      "avg_ltv": 5414
+    }
+  ],
+  "service_stats": [
+    {
+      "service": "PhoneService",
+      "icon": "\ud83d\udcde",
+      "users": 115,
+      "adoption_pct": 89.8,
+      "churn_with": 24.3,
+      "churn_without": 15.4,
+      "churn_delta": 8.9,
+      "avg_charge": 70.11
+    },
+    {
+      "service": "StreamingTV",
+      "icon": "\ud83d\udcfa",
+      "users": 57,
+      "adoption_pct": 44.5,
+      "churn_with": 28.1,
+      "churn_without": 19.7,
+      "churn_delta": 8.4,
+      "avg_charge": 90.58
+    },
+    {
+      "service": "MultipleLines",
+      "icon": "\ud83d\udcf1",
+      "users": 54,
+      "adoption_pct": 42.2,
+      "churn_with": 29.6,
+      "churn_without": 18.9,
+      "churn_delta": 10.7,
+      "avg_charge": 87.27
+    },
+    {
+      "service": "OnlineBackup",
+      "icon": "\u2601\ufe0f",
+      "users": 50,
+      "adoption_pct": 39.1,
+      "churn_with": 20.0,
+      "churn_without": 25.6,
+      "churn_delta": -5.6,
+      "avg_charge": 80.44
+    },
+    {
+      "service": "OnlineSecurity",
+      "icon": "\ud83d\udd12",
+      "users": 46,
+      "adoption_pct": 35.9,
+      "churn_with": 10.9,
+      "churn_without": 30.5,
+      "churn_delta": -19.6,
+      "avg_charge": 74.68
+    },
+    {
+      "service": "DeviceProtection",
+      "icon": "\ud83d\udee1\ufe0f",
+      "users": 45,
+      "adoption_pct": 35.2,
+      "churn_with": 24.4,
+      "churn_without": 22.9,
+      "churn_delta": 1.5,
+      "avg_charge": 86.48
+    },
+    {
+      "service": "StreamingMovies",
+      "icon": "\ud83c\udfac",
+      "users": 45,
+      "adoption_pct": 35.2,
+      "churn_with": 31.1,
+      "churn_without": 19.3,
+      "churn_delta": 11.8,
+      "avg_charge": 92.1
+    },
+    {
+      "service": "TechSupport",
+      "icon": "\ud83c\udfa7",
+      "users": 35,
+      "adoption_pct": 27.3,
+      "churn_with": 8.6,
+      "churn_without": 29.0,
+      "churn_delta": -20.4,
+      "avg_charge": 80.24
+    }
+  ],
+  "addon_by_contract": {
+    "Month-to-month": {
+      "PhoneService": 90.0,
+      "MultipleLines": 35.7,
+      "OnlineSecurity": 28.6,
+      "OnlineBackup": 40.0,
+      "DeviceProtection": 28.6,
+      "TechSupport": 17.1,
+      "StreamingTV": 45.7,
+      "StreamingMovies": 35.7
+    },
+    "One year": {
+      "PhoneService": 88.9,
+      "MultipleLines": 40.7,
+      "OnlineSecurity": 44.4,
+      "OnlineBackup": 37.0,
+      "DeviceProtection": 44.4,
+      "TechSupport": 29.6,
+      "StreamingTV": 37.0,
+      "StreamingMovies": 33.3
+    },
+    "Two year": {
+      "PhoneService": 90.3,
+      "MultipleLines": 58.1,
+      "OnlineSecurity": 45.2,
+      "OnlineBackup": 38.7,
+      "DeviceProtection": 41.9,
+      "TechSupport": 48.4,
+      "StreamingTV": 48.4,
+      "StreamingMovies": 35.5
+    }
+  },
+  "funnel": [
+    {
+      "stage": "All Customers",
+      "count": 128,
+      "pct": 100.0
+    },
+    {
+      "stage": "Has Internet Service",
+      "count": 105,
+      "pct": 82.0
+    },
+    {
+      "stage": "3+ Add-on Services",
+      "count": 81,
+      "pct": 63.3
+    },
+    {
+      "stage": "Annual Contract",
+      "count": 58,
+      "pct": 45.3
+    },
+    {
+      "stage": "Active (Not Churned)",
+      "count": 98,
+      "pct": 76.6
+    }
+  ],
+  "risk_distribution": [
+    {
+      "risk": "High",
+      "count": 5,
+      "pct": 5.1,
+      "color": "#ff4d9e"
+    },
+    {
+      "risk": "Medium",
+      "count": 11,
+      "pct": 11.2,
+      "color": "#ffd166"
+    },
+    {
+      "risk": "Low",
+      "count": 57,
+      "pct": 58.2,
+      "color": "#00e5a0"
+    }
+  ],
+  "insights": [
+    {
+      "icon": "\u26a0\ufe0f",
+      "tag": "Churn Risk",
+      "tag_color": "#ff4d9e",
+      "title": "Month-to-month contracts churn at 41.4% \u2014 414.0\u00d7 higher than annual",
+      "body": "29 of 70 month-to-month customers churned (41.4%). Two-year contracts have only 0.0% churn. Incentivizing annual upgrades is the #1 retention lever."
+    },
+    {
+      "icon": "\ud83d\udce1",
+      "tag": "Product",
+      "tag_color": "#7c5cfc",
+      "title": "Fiber optic churn (39.7%) is 3.7\u00d7 DSL churn \u2014 likely a pricing or quality issue",
+      "body": "Despite being the premium tier, Fiber optic has a 39.7% churn rate vs 10.6% for DSL. High price sensitivity combined with competition may be driving this. Investigate NPS scores for Fiber customers."
+    },
+    {
+      "icon": "\ud83d\udcb3",
+      "tag": "Payments",
+      "tag_color": "#ffd166",
+      "title": "Electronic check users churn at 47.5% \u2014 highest of all payment methods",
+      "body": "Customers paying via electronic check have a 47.5% churn rate. Auto-pay methods (bank transfer, credit card) correlate with lower churn and higher LTV. Consider incentivizing auto-pay enrollment at signup."
+    },
+    {
+      "icon": "\ud83d\udee1\ufe0f",
+      "tag": "Retention",
+      "tag_color": "#00e5a0",
+      "title": "Tech Support reduces churn by 20.4pp \u2014 biggest protective add-on",
+      "body": "Customers with TechSupport have 8.6% churn vs 29.0% without it. Bundling this add-on into onboarding flows could meaningfully improve retention."
+    }
+  ]
+}

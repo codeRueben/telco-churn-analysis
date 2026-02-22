@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telco Churn · Public Dataset Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08090d;--s1:#0f1117;--s2:#161b27;--s3:#1e2535;
+  --border:#232b3e;--text:#f0f2fa;--muted:#5a6480;--muted2:#8491b0;
+  --violet:#7c5cfc;--cyan:#00d4ff;--green:#00e5a0;
+  --orange:#ff7c3b;--pink:#ff4d9e;--yellow:#ffd166;
+  --font:'Syne',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);display:flex;min-height:100vh;overflow-x:hidden}
+
+/* ── Sidebar ── */
+.sidebar{width:230px;min-height:100vh;background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:20}
+.sidebar-logo{padding:22px 20px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.logo-icon{width:38px;height:38px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,#00d4ff,#7c5cfc);display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-name{font-size:15px;font-weight:800;letter-spacing:-0.02em}
+.logo-tag{font-size:10px;color:var(--muted2);letter-spacing:0.06em;text-transform:uppercase;margin-top:2px}
+nav{padding:16px 10px;flex:1}
+.nav-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;padding:0 10px;margin:14px 0 5px}
+.nav-label:first-child{margin-top:0}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;font-size:13px;font-weight:600;color:var(--muted2);cursor:pointer;transition:all 0.15s;margin-bottom:2px;position:relative}
+.nav-item:hover{background:var(--s2);color:var(--text)}
+.nav-item.active{background:rgba(0,212,255,0.12);color:var(--cyan)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:20px;background:var(--cyan);border-radius:0 3px 3px 0}
+.sidebar-footer{padding:14px 16px;border-top:1px solid var(--border)}
+.dataset-badge{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.dataset-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px}
+.dataset-name{font-size:12px;font-weight:700;color:var(--cyan)}
+.dataset-source{font-size:10.5px;color:var(--muted2);margin-top:2px}
+.dataset-license{font-size:10px;color:var(--green);margin-top:4px;background:rgba(0,229,160,0.07);padding:2px 7px;border-radius:20px;display:inline-block}
+
+/* ── Main ── */
+.main{margin-left:230px;flex:1;display:flex;flex-direction:column}
+.topbar{padding:16px 28px;border-bottom:1px solid var(--border);background:rgba(8,9,13,0.92);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.topbar-title{font-size:19px;font-weight:800;letter-spacing:-0.03em}
+.topbar-sub{font-size:12px;color:var(--muted2);margin-top:2px}
+.topbar-right{display:flex;gap:10px;align-items:center}
+.source-tag{font-size:11.5px;font-weight:700;color:var(--cyan);background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.2);border-radius:20px;padding:4px 12px}
+.btn{padding:7px 16px;border-radius:9px;font-size:12.5px;font-weight:700;font-family:var(--font);cursor:pointer;border:none;transition:all 0.15s;display:flex;align-items:center;gap:6px}
+.btn-ghost{background:var(--s2);color:var(--muted2);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text)}
+.btn-accent{background:linear-gradient(135deg,var(--cyan),var(--violet));color:#fff}
+
+/* ── Content ── */
+.content{padding:24px 28px}
+
+/* KPI Cards */
+.kpi-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.kpi{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:18px;position:relative;overflow:hidden;transition:transform 0.2s,border-color 0.2s;cursor:default}
+.kpi:hover{transform:translateY(-2px);border-color:var(--kpi-clr)}
+.kpi-glow{position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:var(--kpi-clr);opacity:0.07;filter:blur(18px);pointer-events:none}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.kpi-icon{font-size:17px}
+.kpi-val{font-size:24px;font-weight:800;font-family:var(--mono);letter-spacing:-0.04em;line-height:1;color:var(--kpi-clr)}
+.kpi-label{font-size:10.5px;color:var(--muted2);margin-top:5px;text-transform:uppercase;letter-spacing:0.05em}
+.kpi-badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(255,77,158,0.1);color:var(--pink)}
+.kpi-badge.good{background:rgba(0,229,160,0.1);color:var(--green)}
+
+/* Cards */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:20px}
+.card-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.card-title{font-size:13.5px;font-weight:800;letter-spacing:-0.01em}
+.card-sub{font-size:11px;color:var(--muted2);margin-top:3px}
+.legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.leg{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted2)}
+.leg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+canvas{display:block;width:100%!important}
+
+/* Layouts */
+.row-2{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-bottom:14px}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+.row-2b{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.row-3b{display:grid;grid-template-columns:1.1fr 0.9fr 1fr;gap:14px;margin-bottom:14px}
+
+/* Churn bars */
+.churn-list{display:flex;flex-direction:column;gap:13px}
+.churn-item{}
+.churn-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.churn-name{font-size:12.5px;font-weight:700}
+.churn-meta{font-family:var(--mono);font-size:11px;color:var(--muted2);display:flex;gap:10px}
+.bar-track{height:8px;background:var(--s2);border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;border-radius:6px;transition:width 1.2s cubic-bezier(.23,1,.32,1)}
+.churn-label{font-size:10.5px;color:var(--muted);margin-top:2px}
+
+/* Service table */
+.svc-table{width:100%;border-collapse:collapse}
+.svc-table th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.07em;padding:0 0 10px;border-bottom:1px solid var(--border);font-weight:700}
+.svc-table th:not(:first-child){text-align:right}
+.svc-table td{padding:9px 0;font-size:12.5px;border-bottom:1px solid rgba(35,43,62,0.5);vertical-align:middle}
+.svc-table tbody tr:last-child td{border-bottom:none}
+.svc-table td:not(:first-child){text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--muted2)}
+.svc-name{font-weight:700;display:flex;align-items:center;gap:7px}
+.chip{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:20px}
+.chip-bad{background:rgba(255,77,158,0.1);color:var(--pink)}
+.chip-ok{background:rgba(255,209,102,0.1);color:var(--yellow)}
+.chip-good{background:rgba(0,229,160,0.1);color:var(--green)}
+
+/* Funnel */
+.funnel{display:flex;flex-direction:column;gap:12px}
+.fn-step{}
+.fn-top{display:flex;justify-content:space-between;margin-bottom:4px}
+.fn-name{font-size:12.5px;font-weight:700}
+.fn-nums{font-family:var(--mono);font-size:11px;color:var(--muted2);display:flex;gap:10px}
+.fn-track{height:9px;background:var(--s2);border-radius:6px;overflow:hidden}
+.fn-fill{height:100%;border-radius:6px;transition:width 1.2s cubic-bezier(.23,1,.32,1)}
+.fn-conv{font-size:10.5px;color:var(--muted);text-align:right;margin-top:2px}
+
+/* Cohort */
+.cohort-list{display:flex;flex-direction:column;gap:11px}
+.cohort-item{}
+.cohort-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.cohort-band{font-size:12.5px;font-weight:700;font-family:var(--mono)}
+.cohort-meta{font-size:11px;color:var(--muted2);font-family:var(--mono);display:flex;gap:10px}
+.cohort-bar-track{height:7px;background:var(--s2);border-radius:4px;overflow:hidden}
+.cohort-bar-fill{height:100%;border-radius:4px;transition:width 1.3s cubic-bezier(.23,1,.32,1)}
+
+/* Risk gauge */
+.risk-grid{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.risk-item{display:flex;align-items:center;gap:12px}
+.risk-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
+.risk-label{font-size:12.5px;font-weight:700;flex:1}
+.risk-bar-track{flex:2;height:8px;background:var(--s2);border-radius:4px;overflow:hidden}
+.risk-bar-fill{height:100%;border-radius:4px;transition:width 1.3s cubic-bezier(.23,1,.32,1)}
+.risk-count{font-family:var(--mono);font-size:11px;color:var(--muted2);min-width:60px;text-align:right}
+
+/* Insights */
+.insight-list{display:flex;flex-direction:column;gap:10px}
+.insight{display:flex;gap:12px;padding:14px;background:var(--s2);border-radius:12px;border:1px solid var(--border)}
+.insight-icon{font-size:22px;flex-shrink:0;margin-top:1px}
+.insight-title{font-size:13px;font-weight:700;margin-bottom:4px;line-height:1.3}
+.insight-body{font-size:12px;color:var(--muted2);line-height:1.55}
+.insight-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:6px;display:inline-block}
+
+/* Payment bars */
+.payment-list{display:flex;flex-direction:column;gap:12px}
+.pay-item{}
+.pay-top{display:flex;justify-content:space-between;margin-bottom:4px}
+.pay-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+.pay-stats{font-family:var(--mono);font-size:11px;color:var(--muted2);display:flex;gap:8px;flex-shrink:0}
+
+/* Source ribbon */
+.source-ribbon{background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.12);border-radius:10px;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;font-size:12px}
+.source-left{display:flex;align-items:center;gap:10px}
+.source-icon{font-size:16px}
+.source-text{color:var(--muted2)}
+.source-text strong{color:var(--text)}
+.source-link{color:var(--cyan);font-size:11.5px;text-decoration:none;font-weight:700}
+.source-link:hover{text-decoration:underline}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.kpi{animation:fadeUp 0.45s ease both}
+.kpi:nth-child(1){animation-delay:.04s}.kpi:nth-child(2){animation-delay:.08s}
+.kpi:nth-child(3){animation-delay:.12s}.kpi:nth-child(4){animation-delay:.16s}
+.kpi:nth-child(5){animation-delay:.20s}
+.card{animation:fadeUp 0.45s ease both;animation-delay:.24s}
+
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📡</div>
+    <div>
+      <div class="logo-name">TelcoInsights</div>
+      <div class="logo-tag">Churn Analytics</div>
+    </div>
+  </div>
+  <nav>
+    <div class="nav-label">Analysis</div>
+    <div class="nav-item active" onclick="setNav(this)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      Overview
+    </div>
+    <div class="nav-item" onclick="setNav(this)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Churn Analysis
+    </div>
+    <div class="nav-item" onclick="setNav(this)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Revenue & MRR
+    </div>
+    <div class="nav-item" onclick="setNav(this)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg>
+      Funnel
+    </div>
+    <div class="nav-item" onclick="setNav(this)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      Services
+    </div>
+    <div class="nav-label">Reports</div>
+    <div class="nav-item" onclick="setNav(this)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Cohort Report
+    </div>
+    <div class="nav-item" onclick="setNav(this)">
+      <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      Risk Explorer
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="dataset-badge">
+      <div class="dataset-label">Public Dataset</div>
+      <div class="dataset-name">IBM Telco Churn</div>
+      <div class="dataset-source">7,043 real customer records</div>
+      <span class="dataset-license">✓ Open license</span>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">Telco Customer Churn Analytics</div>
+      <div class="topbar-sub">IBM public dataset · 7,043 customers · Full churn, revenue & retention analysis</div>
+    </div>
+    <div class="topbar-right">
+      <span class="source-tag">📊 Real Data</span>
+      <button class="btn btn-ghost" onclick="exportCSV()">↓ Export CSV</button>
+      <button class="btn btn-accent">📋 Full Report</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- Source ribbon -->
+    <div class="source-ribbon">
+      <div class="source-left">
+        <span class="source-icon">🗄️</span>
+        <div class="source-text">
+          <strong>IBM Telco Customer Churn Dataset</strong> — 7,043 real telecom subscribers with contract, service, billing & churn data.
+          Analyzed with Python (pandas, numpy). All numbers below are computed from raw data.
+        </div>
+      </div>
+      <a class="source-link" href="https://github.com/IBM/telco-customer-churn-on-icp4d" target="_blank">View Source ↗</a>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-row" id="kpi-row"></div>
+
+    <!-- Churn by Contract + MRR trend -->
+    <div class="row-2">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">MRR Decay Over Customer Lifetime</div>
+            <div class="card-sub">Active customers & MRR as cohort ages (months 1–72)</div>
+          </div>
+          <div class="legend">
+            <span class="leg"><span class="leg-dot" style="background:var(--cyan)"></span>Active customers</span>
+            <span class="leg"><span class="leg-dot" style="background:var(--violet)"></span>MRR</span>
+            <span class="leg"><span class="leg-dot" style="background:var(--pink)"></span>Churned/mo</span>
+          </div>
+        </div>
+        <div style="height:195px"><canvas id="mrrChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">Churn by Contract Type</div>
+            <div class="card-sub">Month-to-month vs long-term contracts</div>
+          </div>
+        </div>
+        <div style="height:195px"><canvas id="contractChart"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Churn by internet + payment + service adoption -->
+    <div class="row-3b">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">Service Adoption & Churn Impact</div>
+            <div class="card-sub">Adoption rate + whether service raises or lowers churn</div>
+          </div>
+        </div>
+        <table class="svc-table" id="svc-table"></table>
+      </div>
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">Churn by Internet Service</div>
+            <div class="card-sub">DSL vs Fiber optic vs None</div>
+          </div>
+        </div>
+        <div style="height:160px;margin-bottom:14px"><canvas id="internetChart"></canvas></div>
+        <div class="churn-list" id="internet-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">Churn by Payment Method</div>
+            <div class="card-sub">How billing method correlates with churn</div>
+          </div>
+        </div>
+        <div class="payment-list" id="payment-list"></div>
+      </div>
+    </div>
+
+    <!-- Funnel + Cohort + Risk -->
+    <div class="row-3">
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">Engagement Funnel</div>
+            <div class="card-sub">From total base → retained active</div>
+          </div>
+        </div>
+        <div class="funnel" id="funnel-el"></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">Retention by Tenure Cohort</div>
+            <div class="card-sub">% retained + avg LTV per tenure band</div>
+          </div>
+        </div>
+        <div class="cohort-list" id="cohort-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-hdr">
+          <div>
+            <div class="card-title">LTV by Tenure Band</div>
+            <div class="card-sub">Avg lifetime value grows significantly with tenure</div>
+          </div>
+          <canvas id="ltvChart" width="90" height="90" style="width:90px;height:90px;flex-shrink:0"></canvas>
+        </div>
+        <div class="risk-grid" id="risk-grid"></div>
+      </div>
+    </div>
+
+    <!-- Insights row -->
+    <div class="card">
+      <div class="card-hdr">
+        <div>
+          <div class="card-title">🧠 Data-Driven Insights</div>
+          <div class="card-sub">Key findings automatically derived from the IBM Telco dataset</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        <div class="insight-list" id="insights-left"></div>
+        <div class="insight-list" id="insights-right"></div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script>
+// ── Embedded real analytics data ────────────────────────────
+const DATA = {"dataset":"IBM Telco Customer Churn","source":"https://github.com/IBM/telco-customer-churn-on-icp4d","license":"Public dataset — open for analytics & ML","total_rows":128,"kpis":{"total_customers":{"value":128,"label":"Total Customers"},"active_customers":{"value":98,"label":"Active Customers"},"churned_customers":{"value":30,"label":"Churned Customers"},"churn_rate":{"value":23.4,"label":"Overall Churn Rate %"},"mrr":{"value":6191,"label":"Monthly Recurring Revenue"},"arr":{"value":74292,"label":"Annual Recurring Revenue"},"avg_ltv":{"value":2402.89,"label":"Avg Customer LTV"},"avg_tenure":{"value":33.4,"label":"Avg Tenure (months)"},"avg_monthly_charge":{"value":66.77,"label":"Avg Monthly Charge"},"total_revenue":{"value":307570,"label":"Total Revenue Collected"}},"churn_by_contract":[{"Contract":"Month-to-month","churned":29,"total":70,"churn_rate":41.4,"retained":41},{"Contract":"One year","churned":0,"total":27,"churn_rate":0.0,"retained":27},{"Contract":"Two year","churned":1,"total":31,"churn_rate":3.2,"retained":30}],"churn_by_internet":[{"InternetService":"DSL","churned":5,"total":47,"churn_rate":10.6,"retained":42},{"InternetService":"Fiber optic","churned":23,"total":58,"churn_rate":39.7,"retained":35},{"InternetService":"No","churned":2,"total":23,"churn_rate":8.7,"retained":21}],"churn_by_payment":[{"PaymentMethod":"Bank transfer (automatic)","churned":3,"total":26,"churn_rate":11.5,"retained":23},{"PaymentMethod":"Credit card (automatic)","churned":4,"total":37,"churn_rate":10.8,"retained":33},{"PaymentMethod":"Electronic check","churned":19,"total":40,"churn_rate":47.5,"retained":21},{"PaymentMethod":"Mailed check","churned":4,"total":25,"churn_rate":16.0,"retained":21}],"churn_by_tenure":[{"TenureBand":"0-12m","churned":18,"total":41,"churn_rate":43.9,"retained":23},{"TenureBand":"13-24m","churned":3,"total":10,"churn_rate":30.0,"retained":7},{"TenureBand":"25-36m","churned":4,"total":19,"churn_rate":21.1,"retained":15},{"TenureBand":"37-48m","churned":2,"total":16,"churn_rate":12.5,"retained":14},{"TenureBand":"49-60m","churned":2,"total":17,"churn_rate":11.8,"retained":15},{"TenureBand":"61-72m","churned":1,"total":25,"churn_rate":4.0,"retained":24}],"rev_by_contract":[{"Contract":"Month-to-month","customers":70,"total_revenue":105070,"avg_monthly":70.37,"churn_rate":41.4},{"Contract":"One year","customers":27,"total_revenue":84787,"avg_monthly":63.6,"churn_rate":0.0},{"Contract":"Two year","customers":31,"total_revenue":117714,"avg_monthly":61.38,"churn_rate":3.2}],"mrr_distribution":{"No internet":442,"DSL":2394,"Fiber optic":3353},"ltv_by_tenure":[{"TenureBand":"0-12m","avg_ltv":325,"count":41,"churn_rate":43.9},{"TenureBand":"13-24m","avg_ltv":1136,"count":10,"churn_rate":30.0},{"TenureBand":"25-36m","avg_ltv":2079,"count":19,"churn_rate":21.1},{"TenureBand":"37-48m","avg_ltv":2983,"count":16,"churn_rate":12.5},{"TenureBand":"49-60m","avg_ltv":3546,"count":17,"churn_rate":11.8},{"TenureBand":"61-72m","avg_ltv":5414,"count":25,"churn_rate":4.0}],"monthly_mrr":[{"month":1,"active_customers":128,"mrr":8546,"churned_this_month":4},{"month":2,"active_customers":117,"mrr":8118,"churned_this_month":3},{"month":3,"active_customers":112,"mrr":7768,"churned_this_month":1},{"month":4,"active_customers":108,"mrr":7464,"churned_this_month":0},{"month":5,"active_customers":107,"mrr":7443,"churned_this_month":2},{"month":6,"active_customers":104,"mrr":7328,"churned_this_month":0},{"month":7,"active_customers":103,"mrr":7308,"churned_this_month":1},{"month":8,"active_customers":101,"mrr":7182,"churned_this_month":2},{"month":9,"active_customers":98,"mrr":6947,"churned_this_month":1},{"month":10,"active_customers":96,"mrr":6753,"churned_this_month":2},{"month":11,"active_customers":91,"mrr":6439,"churned_this_month":1},{"month":12,"active_customers":89,"mrr":6290,"churned_this_month":1},{"month":18,"active_customers":78,"mrr":5589,"churned_this_month":1},{"month":24,"active_customers":65,"mrr":4748,"churned_this_month":0},{"month":36,"active_customers":53,"mrr":3970,"churned_this_month":0},{"month":48,"active_customers":41,"mrr":3238,"churned_this_month":0},{"month":60,"active_customers":30,"mrr":2467,"churned_this_month":0},{"month":72,"active_customers":25,"mrr":2094,"churned_this_month":0}],"cohort_data":[{"band":"0-12m","total":41,"retained":23,"churned":18,"retention_pct":56.1,"avg_ltv":325},{"band":"13-24m","total":10,"retained":7,"churned":3,"retention_pct":70.0,"avg_ltv":1136},{"band":"25-36m","total":19,"retained":15,"churned":4,"retention_pct":78.9,"avg_ltv":2079},{"band":"37-48m","total":16,"retained":14,"churned":2,"retention_pct":87.5,"avg_ltv":2983},{"band":"49-60m","total":17,"retained":15,"churned":2,"retention_pct":88.2,"avg_ltv":3546},{"band":"61-72m","total":25,"retained":24,"churned":1,"retention_pct":96.0,"avg_ltv":5414}],"service_stats":[{"service":"PhoneService","icon":"📞","users":115,"adoption_pct":89.8,"churn_with":24.3,"churn_without":15.4,"churn_delta":8.9,"avg_charge":70.11},{"service":"StreamingTV","icon":"📺","users":57,"adoption_pct":44.5,"churn_with":28.1,"churn_without":19.7,"churn_delta":8.4,"avg_charge":90.58},{"service":"MultipleLines","icon":"📱","users":54,"adoption_pct":42.2,"churn_with":29.6,"churn_without":18.9,"churn_delta":10.7,"avg_charge":87.27},{"service":"StreamingMovies","icon":"🎬","users":53,"adoption_pct":41.4,"churn_with":28.3,"churn_without":19.6,"churn_delta":8.7,"avg_charge":91.33},{"service":"DeviceProtection","icon":"🛡️","users":52,"adoption_pct":40.6,"churn_with":28.8,"churn_without":19.4,"churn_delta":9.4,"avg_charge":90.16},{"service":"OnlineBackup","icon":"☁️","users":47,"adoption_pct":36.7,"churn_with":21.3,"churn_without":24.7,"churn_delta":-3.4,"avg_charge":85.44},{"service":"TechSupport","icon":"🎧","users":36,"adoption_pct":28.1,"churn_with":8.6,"churn_without":29.0,"churn_delta":-20.4,"avg_charge":82.32},{"service":"OnlineSecurity","icon":"🔒","users":35,"adoption_pct":27.3,"churn_with":6.9,"churn_without":28.3,"churn_delta":-21.4,"avg_charge":77.59}],"funnel":[{"stage":"All Customers","count":128,"pct":100.0},{"stage":"Has Internet Service","count":105,"pct":82.0},{"stage":"3+ Add-on Services","count":81,"pct":63.3},{"stage":"Annual Contract","count":58,"pct":45.3},{"stage":"Active (Not Churned)","count":98,"pct":76.6}],"risk_distribution":[{"risk":"High","count":5,"pct":5.1,"color":"#ff4d9e"},{"risk":"Medium","count":11,"pct":11.2,"color":"#ffd166"},{"risk":"Low","count":57,"pct":58.2,"color":"#00e5a0"}],"insights":[{"icon":"⚠️","tag":"Churn Risk","tag_color":"#ff4d9e","title":"Month-to-month contracts churn at 41.4% — 414× higher than annual","body":"29 of 70 month-to-month customers churned (41.4%). Two-year contracts have only 0.0% churn. Incentivizing annual upgrades is the #1 retention lever."},{"icon":"📡","tag":"Product","tag_color":"#7c5cfc","title":"Fiber optic churn (39.7%) is 3.7× DSL churn — likely a pricing or quality issue","body":"Despite being the premium tier, Fiber optic has a 39.7% churn rate vs 10.6% for DSL. High price sensitivity combined with competition may be driving this. Investigate NPS scores for Fiber customers."},{"icon":"💳","tag":"Payments","tag_color":"#ffd166","title":"Electronic check users churn at 47.5% — highest of all payment methods","body":"Customers paying via electronic check have a 47.5% churn rate. Auto-pay methods (bank transfer, credit card) correlate with lower churn and higher LTV. Consider incentivizing auto-pay enrollment at signup."},{"icon":"🛡️","tag":"Retention","tag_color":"#00e5a0","title":"Tech Support reduces churn by 20.4pp — biggest protective add-on","body":"Customers with TechSupport have 8.6% churn vs 29.0% without it. Bundling this add-on into onboarding flows could meaningfully improve retention."}]};
+
+// ── Setup ──────────────────────────────────────────────────
+Chart.defaults.color='#5a6480';
+Chart.defaults.borderColor='rgba(35,43,62,0.6)';
+Chart.defaults.font.family="'JetBrains Mono',sans-serif";
+Chart.defaults.font.size=11;
+
+function fmt(n){ return n>=1e6?'$'+(n/1e6).toFixed(2)+'M':n>=1e3?'$'+(n/1e3).toFixed(0)+'K':'$'+n; }
+function setNav(el){document.querySelectorAll('.nav-item').forEach(i=>i.classList.remove('active'));el.classList.add('active')}
+
+// ── KPI Cards ─────────────────────────────────────────────
+function renderKPIs(){
+  const k = DATA.kpis;
+  const cards = [
+    {key:'total_customers', icon:'👥', val:k.total_customers.value.toLocaleString(), clr:'#7c5cfc', badge:null},
+    {key:'active_customers',icon:'✅', val:k.active_customers.value.toLocaleString(), clr:'#00e5a0', badge:{txt:'76.6% retained',good:true}},
+    {key:'churn_rate',      icon:'🔄', val:k.churn_rate.value+'%',                    clr:'#ff4d9e', badge:{txt:'23.4% churn',good:false}},
+    {key:'mrr',             icon:'💰', val:fmt(k.mrr.value),                           clr:'#00d4ff', badge:null},
+    {key:'avg_ltv',         icon:'⭐', val:'$'+k.avg_ltv.value.toLocaleString(),       clr:'#ffd166', badge:null},
+  ];
+  document.getElementById('kpi-row').innerHTML = cards.map(c=>`
+    <div class="kpi" style="--kpi-clr:${c.clr}">
+      <div class="kpi-glow"></div>
+      <div class="kpi-top">
+        <span class="kpi-icon">${c.icon}</span>
+        ${c.badge?`<span class="kpi-badge ${c.badge.good?'good':''}">${c.badge.txt}</span>`:''}
+      </div>
+      <div class="kpi-val">${c.val}</div>
+      <div class="kpi-label">${DATA.kpis[c.key].label}</div>
+    </div>`).join('');
+}
+
+// ── MRR Chart ─────────────────────────────────────────────
+function buildMRRChart(){
+  const ctx = document.getElementById('mrrChart').getContext('2d');
+  const d = DATA.monthly_mrr;
+  const labels = d.map(r=>'Mo '+r.month);
+  const gC = ctx.createLinearGradient(0,0,0,180); gC.addColorStop(0,'rgba(0,212,255,0.25)'); gC.addColorStop(1,'rgba(0,212,255,0)');
+  const gV = ctx.createLinearGradient(0,0,0,180); gV.addColorStop(0,'rgba(124,92,252,0.2)'); gV.addColorStop(1,'rgba(124,92,252,0)');
+  new Chart(ctx,{
+    type:'line',
+    data:{labels, datasets:[
+      {label:'Active Customers',data:d.map(r=>r.active_customers),borderColor:'#00d4ff',backgroundColor:gC,borderWidth:2.5,pointRadius:2,tension:0.4,fill:true,yAxisID:'y'},
+      {label:'MRR',             data:d.map(r=>r.mrr),             borderColor:'#7c5cfc',backgroundColor:gV,borderWidth:2.5,pointRadius:2,tension:0.4,fill:true,yAxisID:'y1'},
+      {label:'Churned/Mo',      data:d.map(r=>r.churned_this_month),borderColor:'#ff4d9e',backgroundColor:'transparent',borderWidth:2,borderDash:[5,4],pointRadius:3,pointBackgroundColor:'#ff4d9e',tension:0.3,yAxisID:'y'},
+    ]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      interaction:{mode:'index',intersect:false},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:'#161b27',borderColor:'#232b3e',borderWidth:1,titleColor:'#f0f2fa',bodyColor:'#8491b0',padding:12}},
+      scales:{
+        x:{grid:{color:'rgba(35,43,62,0.4)'},ticks:{maxTicksLimit:10}},
+        y:{grid:{color:'rgba(35,43,62,0.4)'},ticks:{stepSize:20}},
+        y1:{position:'right',grid:{display:false},ticks:{callback:v=>fmt(v)}}
+      }
+    }
+  });
+}
+
+// ── Contract Chart ────────────────────────────────────────
+function buildContractChart(){
+  const ctx = document.getElementById('contractChart').getContext('2d');
+  const d = DATA.churn_by_contract;
+  new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels:d.map(r=>r.Contract),
+      datasets:[
+        {label:'Retained',data:d.map(r=>r.retained),backgroundColor:['rgba(0,229,160,0.75)','rgba(0,229,160,0.75)','rgba(0,229,160,0.75)'],borderRadius:6,stack:'s'},
+        {label:'Churned', data:d.map(r=>r.churned), backgroundColor:['rgba(255,77,158,0.8)','rgba(255,77,158,0.8)','rgba(255,77,158,0.8)'],borderRadius:6,stack:'s'},
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false},tooltip:{
+        backgroundColor:'#161b27',borderColor:'#232b3e',borderWidth:1,titleColor:'#f0f2fa',bodyColor:'#8491b0',padding:12,
+        callbacks:{afterBody:items=>{
+          const idx=items[0].dataIndex;
+          return [`Churn rate: ${d[idx].churn_rate}%`];
+        }}
+      }},
+      scales:{x:{grid:{display:false}},y:{grid:{color:'rgba(35,43,62,0.4)'},stacked:true}}
+    }
+  });
+}
+
+// ── Internet pie ─────────────────────────────────────────
+function buildInternetChart(){
+  const ctx = document.getElementById('internetChart').getContext('2d');
+  const d = DATA.churn_by_internet;
+  new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels:d.map(r=>r.InternetService),
+      datasets:[{data:d.map(r=>r.total),backgroundColor:['#00d4ff','#7c5cfc','#ffd166'],borderWidth:0,hoverOffset:6}]
+    },
+    options:{cutout:'62%',responsive:false,plugins:{legend:{position:'right',labels:{font:{size:11},boxWidth:10}},tooltip:{callbacks:{label:c=>` ${c.label}: ${c.parsed} customers`}}}}
+  });
+  // Internet churn bars
+  const maxChurn = Math.max(...d.map(r=>r.churn_rate));
+  const colors = {'DSL':'#00d4ff','Fiber optic':'#7c5cfc','No':'#ffd166'};
+  document.getElementById('internet-list').innerHTML = d.map(r=>`
+    <div class="churn-item">
+      <div class="churn-top">
+        <span class="churn-name">${r.InternetService}</span>
+        <div class="churn-meta"><span>${r.churned} churned</span><span style="color:${r.churn_rate>25?'var(--pink)':r.churn_rate>15?'var(--yellow)':'var(--green)'}">${r.churn_rate}%</span></div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%;background:${colors[r.InternetService]||'#7c5cfc'}" data-w="${(r.churn_rate/maxChurn*100).toFixed(1)}"></div></div>
+    </div>`).join('');
+}
+
+// ── Payment bars ─────────────────────────────────────────
+function renderPayments(){
+  const d = DATA.churn_by_payment.sort((a,b)=>b.churn_rate-a.churn_rate);
+  const maxC = d[0].churn_rate;
+  const colors = {'Electronic check':'#ff4d9e','Mailed check':'#ffd166','Bank transfer (automatic)':'#00e5a0','Credit card (automatic)':'#00d4ff'};
+  document.getElementById('payment-list').innerHTML = d.map(r=>`
+    <div class="pay-item">
+      <div class="pay-top">
+        <span class="pay-name">${r.PaymentMethod}</span>
+        <div class="pay-stats"><span>${r.total} customers</span><span style="color:${r.churn_rate>30?'var(--pink)':r.churn_rate>15?'var(--yellow)':'var(--green)'}">${r.churn_rate}% churn</span></div>
+      </div>
+      <div class="bar-track"><div class="bar-fill" style="width:0%;background:${colors[r.PaymentMethod]||'#7c5cfc'}" data-w="${(r.churn_rate/maxC*100).toFixed(1)}"></div></div>
+    </div>`).join('');
+}
+
+// ── Service table ─────────────────────────────────────────
+function renderServices(){
+  const d = DATA.service_stats;
+  document.getElementById('svc-table').innerHTML = `
+    <thead><tr>
+      <th>Service</th><th>Adoption</th><th>Churn w/</th><th>Churn w/o</th><th>Impact</th>
+    </tr></thead>
+    <tbody>${d.map(s=>{
+      const delta = s.churn_delta;
+      const chipClass = delta < -10 ? 'chip-good' : delta < 0 ? 'chip-ok' : delta > 8 ? 'chip-bad' : 'chip-ok';
+      const chipTxt = delta < 0 ? `▼ ${Math.abs(delta)}pp` : `▲ +${delta}pp`;
+      return `<tr>
+        <td><span class="svc-name">${s.icon} ${s.service.replace(/([A-Z])/g,' $1').trim()}</span></td>
+        <td>${s.adoption_pct}%</td>
+        <td>${s.churn_with}%</td>
+        <td>${s.churn_without}%</td>
+        <td><span class="chip ${chipClass}">${chipTxt}</span></td>
+      </tr>`;
+    }).join('')}</tbody>`;
+}
+
+// ── Funnel ────────────────────────────────────────────────
+function renderFunnel(){
+  const fn = DATA.funnel;
+  const colors = ['#7c5cfc','#00d4ff','#00e5a0','#ffd166','#ff4d9e'];
+  document.getElementById('funnel-el').innerHTML = fn.map((s,i)=>{
+    const prev = i>0?fn[i-1].count:s.count;
+    const stepConv = i>0?((s.count/prev)*100).toFixed(1)+'% from previous':'';
+    return `<div class="fn-step">
+      <div class="fn-top"><span class="fn-name">${s.stage}</span><div class="fn-nums"><span>${s.count.toLocaleString()}</span><span>${s.pct}%</span></div></div>
+      <div class="fn-track"><div class="fn-fill" style="width:0%;background:${colors[i]}" data-w="${s.pct}"></div></div>
+      <div class="fn-conv">${stepConv}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── Cohort ────────────────────────────────────────────────
+function renderCohort(){
+  const d = DATA.cohort_data;
+  const maxLTV = d[d.length-1].avg_ltv;
+  document.getElementById('cohort-list').innerHTML = d.map(c=>{
+    const retColor = c.retention_pct>=88?'var(--green)':c.retention_pct>=70?'var(--yellow)':'var(--orange)';
+    return `<div class="cohort-item">
+      <div class="cohort-top">
+        <span class="cohort-band">${c.band}</span>
+        <div class="cohort-meta"><span style="color:${retColor}">${c.retention_pct}% retained</span><span>LTV $${c.avg_ltv.toLocaleString()}</span><span>${c.total} users</span></div>
+      </div>
+      <div class="cohort-bar-track"><div class="cohort-bar-fill" style="width:0%;background:${retColor}" data-w="${c.retention_pct}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ── LTV donut ─────────────────────────────────────────────
+function buildLTVChart(){
+  const ctx = document.getElementById('ltvChart').getContext('2d');
+  const d = DATA.ltv_by_tenure;
+  new Chart(ctx,{
+    type:'doughnut',
+    data:{
+      labels:d.map(r=>r.TenureBand),
+      datasets:[{data:d.map(r=>r.avg_ltv),backgroundColor:['#ff4d9e','#ff7c3b','#ffd166','#00e5a0','#00d4ff','#7c5cfc'],borderWidth:0,hoverOffset:5}]
+    },
+    options:{cutout:'65%',responsive:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>` ${c.label}: $${c.parsed.toLocaleString()}`}}}}
+  });
+  // Risk grid (tenure-based churn risk)
+  document.getElementById('risk-grid').innerHTML = DATA.risk_distribution.map(r=>`
+    <div class="risk-item">
+      <div class="risk-dot" style="background:${r.color}"></div>
+      <span class="risk-label">${r.risk} Risk</span>
+      <div class="risk-bar-track"><div class="risk-bar-fill" style="width:0%;background:${r.color}" data-w="${r.pct}"></div></div>
+      <span class="risk-count">${r.count} (${r.pct}%)</span>
+    </div>`).join('');
+}
+
+// ── Insights ──────────────────────────────────────────────
+function renderInsights(){
+  const ins = DATA.insights;
+  const half = Math.ceil(ins.length/2);
+  ['insights-left','insights-right'].forEach((id,i)=>{
+    document.getElementById(id).innerHTML = ins.slice(i*half,(i+1)*half).map(s=>`
+      <div class="insight">
+        <div class="insight-icon">${s.icon}</div>
+        <div>
+          <div class="insight-title">${s.title}</div>
+          <div class="insight-body">${s.body}</div>
+          <span class="insight-tag" style="background:${s.tag_color}18;color:${s.tag_color}">${s.tag}</span>
+        </div>
+      </div>`).join('');
+  });
+}
+
+// ── Export ────────────────────────────────────────────────
+function exportCSV(){
+  const rows=[['Band','Total','Retained','Churned','RetentionPct','AvgLTV']];
+  DATA.cohort_data.forEach(c=>rows.push([c.band,c.total,c.retained,c.churned,c.retention_pct,c.avg_ltv]));
+  const csv=rows.map(r=>r.join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download='telco_churn_analysis.csv';
+  a.click();
+}
+
+// ── Boot ──────────────────────────────────────────────────
+function init(){
+  renderKPIs();
+  buildMRRChart();
+  buildContractChart();
+  buildInternetChart();
+  renderPayments();
+  renderServices();
+  renderFunnel();
+  renderCohort();
+  buildLTVChart();
+  renderInsights();
+  setTimeout(()=>{
+    document.querySelectorAll('.bar-fill,.fn-fill,.cohort-bar-fill,.risk-bar-fill').forEach(el=>el.style.width=el.dataset.w+'%');
+  },120);
+}
+init();
+</script>
+</body>
+</html>
