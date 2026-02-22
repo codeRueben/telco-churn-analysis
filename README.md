@@ -2,7 +2,17 @@
 
 A complete end-to-end data analytics project using the **IBM Telco Customer Churn** public dataset (7,043 real customer records).
 
-**Key result: Logistic Regression model achieved AUC-ROC = 0.87**
+**Best model: Logistic Regression — AUC-ROC = 0.87**
+
+---
+
+## 📸 Project Preview
+
+### Interactive Dashboard
+![Telco Churn Dashboard](dashboard_overview.png)
+
+### Executive Summary Report
+![Executive Summary](executive_summary.png)
 
 ---
 
@@ -15,7 +25,7 @@ This project analyzes what drives customer churn in a telecom subscriber base, v
 | **EDA** | Distributions, segment profiles, churn rates by contract / internet / payment |
 | **Statistical Testing** | Chi-square tests (9 variables) + point-biserial correlations — 6/9 predictors significant at p < 0.05 |
 | **Predictive Modeling** | Logistic Regression, Random Forest, Decision Tree, Gradient Boosting — compared by AUC, F1, CV score |
-| **Risk Scoring** | Every customer scored with individual churn probability (0–100%) and risk tier |
+| **Risk Scoring** | Every active customer scored with individual churn probability (0–100%) and risk tier |
 | **Business Output** | Executive summary report + interactive dashboard + scored customer CSV |
 
 ---
@@ -48,7 +58,7 @@ This project analyzes what drives customer churn in a telecom subscriber base, v
 | File | Description |
 |------|-------------|
 | `telco_churn_analysis.ipynb` | **Start here** — full Jupyter Notebook (EDA → stats → ML → scoring) |
-| `executive_summary.html` | Business-facing report with findings & recommendations |
+| `executive_summary.html` | Business-facing report with findings & recommendations (open in browser) |
 | `telco_dashboard.html` | Interactive analytics dashboard (open in browser) |
 | `stats_ml.py` | Statistical tests + 4 ML models + chart generation |
 | `analyze_telco.py` | Data pipeline — cleans raw CSV, computes KPIs and segments |
@@ -64,9 +74,9 @@ Python 3.11
 pandas · numpy · scikit-learn · scipy · matplotlib
 ```
 
-Statistical methods: Chi-square test of independence, Cramér's V, Point-biserial correlation  
-ML methods: Logistic Regression, Random Forest, Decision Tree, Gradient Boosting  
-Evaluation: AUC-ROC, F1, Precision, Recall, 5-fold stratified cross-validation
+**Statistical methods:** Chi-square test of independence, Cramér's V, Point-biserial correlation  
+**ML methods:** Logistic Regression, Random Forest, Decision Tree, Gradient Boosting  
+**Evaluation:** AUC-ROC, F1, Precision, Recall, 5-fold stratified cross-validation
 
 ---
 
